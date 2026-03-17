@@ -10,3 +10,8 @@ dist/
 *.user
 *.suo
 Thumbs.db
+
+# Additional common ignores
+node_modules/
+.idea/
+.DS_Store
