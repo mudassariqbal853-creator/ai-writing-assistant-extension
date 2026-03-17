@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Writing Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <main class="popup">
+      <header class="popup__header">
+        <div class="header-row">
+          <div class="badge">AI Assistant</div>
+          <button id="densityToggle" class="icon-btn" type="button" title="Toggle compact mode" aria-label="Toggle compact mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+            </svg>
+          </button>
+        </div>
+        <h1>Write Better, Faster</h1>
+        <p>Select text on any website and transform it with one click.</p>
+      </header>
+
+      <section class="card usage-card">
+        <div class="usage-row">
+          <div>
+            <p class="usage-title">Plan</p>
+            <p id="planName" class="plan-name">Free</p>
+          </div>
+          <span id="usageBadge" class="usage-badge">10 left today</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <label class="label" for="sourceText">Selected text</label>
+        <textarea id="sourceText" rows="5" placeholder="Select text on the current page or paste text here."></textarea>
+
+        <div class="actions">
+          <button id="rewriteBtn" class="btn btn--primary" data-action="rewrite">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h11M4 12h16M4 17h12M18.5 4.5l1 1a2.12 2.12 0 0 1 0 3l-4.2 4.2-3.3.3.3-3.3 4.2-4.2a2.12 2.12 0 0 1 3 0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path>
+            </svg>
+            <span class="btn__label">Rewrite</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button id="summarizeBtn" class="btn" data-action="summarize">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 5h12M6 10h12M6 15h8M4.5 5h.01M4.5 10h.01M4.5 15h.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path>
+            </svg>
+            <span class="btn__label">Summarize</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button id="improveBtn" class="btn" data-action="improve">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l1.7 3.4 3.8.6-2.8 2.7.7 3.8L12 11.8 8.6 13.5l.7-3.8L6.5 7l3.8-.6L12 3ZM4 20h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path>
+            </svg>
+            <span class="btn__label">Improve</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p id="shortcutHint" class="shortcut-hint">Ctrl+Enter runs Rewrite</p>
+      </section>
+
+      <section class="card">
+        <div class="result-header">
+          <span class="label">Result</span>
+          <button id="copyBtn" class="btn btn--small" type="button">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 9h10v11H9zM5 4h10v2M5 4v11h2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path>
+            </svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <div id="status" class="status" aria-live="polite"></div>
+        <textarea id="resultText" rows="7" readonly placeholder="Your AI result will appear here."></textarea>
+      </section>
+
+      <section class="card card--compact">
+        <label class="label" for="proCodeInput">Upgrade</label>
+        <p class="muted">Free plan includes 10 requests/day. Pro includes unlimited usage.</p>
+        <div class="actions actions--two">
+          <button id="upgradeBtn" class="btn btn--small btn--primary" type="button">Upgrade to Pro</button>
+          <button id="refreshUsageBtn" class="btn btn--small" type="button">Refresh Usage</button>
+        </div>
+        <input id="proCodeInput" type="password" placeholder="Enter Pro access code" />
+        <div class="actions actions--two">
+          <button id="activateProBtn" class="btn btn--small" type="button">Activate Pro</button>
+        </div>
+      </section>
+
+      <section class="card card--compact">
+        <details>
+          <summary>API Key Settings</summary>
+          <p class="muted">
+            For production, inject <code>OPENAI_API_KEY</code> at build time. You can also save a local key here for testing.
+          </p>
+          <label class="label" for="apiKeyInput">OpenAI API key</label>
+          <input id="apiKeyInput" type="password" placeholder="sk-..." />
+          <div class="actions actions--two">
+            <button id="saveKeyBtn" class="btn btn--small" type="button">Save Key</button>
+            <button id="clearKeyBtn" class="btn btn--small btn--danger" type="button">Clear Key</button>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

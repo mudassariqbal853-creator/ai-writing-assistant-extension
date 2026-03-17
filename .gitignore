@@ -1,0 +1,12 @@
+dist/
+
+# .NET build artifacts
+**/bin/
+**/obj/
+
+# IDE/system files
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
