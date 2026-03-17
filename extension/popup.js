@@ -385,9 +385,29 @@ function showToast(message, type = "success") {
 }
 
 function getErrorMessage(error) {
+  if (typeof error === "string") {
+    return error;
+  }
+
   if (error instanceof Error && error.message) {
     return error.message;
   }
+
+  if (error && typeof error === "object") {
+    const maybeMessage = error.message || error.error;
+    if (typeof maybeMessage === "string" && maybeMessage.trim()) {
+      return maybeMessage;
+    }
+    try {
+      const asJson = JSON.stringify(error);
+      if (asJson && asJson !== "{}") {
+        return asJson;
+      }
+    } catch {
+      // ignore JSON errors
+    }
+  }
+
   return "Unexpected error.";
 }
 
